@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .hero {
+        min-height: calc(100vh - 56px);
+        background: #1565c0;
+        display: flex;
+        align-items: center;
+    }
+    .hero h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+    .btn-hero {
+        padding: 0.75rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 50px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<section class="hero text-white">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <h1>Bienvenue sur <span style="color:#90caf9">Symphonie</span></h1>
+                {% if app.user %}
+                    <a href="{% if is_granted('ROLE_ADMIN') %}{{ path('app_admin') }}{% else %}{{ path('app_dashboard') }}{% endif %}"
+                       class="btn btn-light btn-hero mt-4">
+                        Mon espace
+                    </a>
+                {% else %}
+                    <a href="{{ path('app_login') }}" class="btn btn-light btn-hero mt-4">
+                        Se connecter
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

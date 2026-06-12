@@ -1,0 +1,25 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon espace{% endblock %}
+
+{% block stylesheets %}
+<style>
+    .dashboard-section {
+        min-height: calc(100vh - 56px);
+        background: #1565c0;
+        display: flex;
+        align-items: center;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<section class="dashboard-section text-white">
+    <div class="container">
+        <h1 style="font-size:3.5rem; font-weight:800;">Espace <span style="color:#90caf9">Utilisateur</span></h1>
+        <a href="{{ logout_path() }}" class="btn btn-light mt-4" style="padding:0.75rem 2rem; font-weight:600; border-radius:50px;">
+            Se déconnecter
+        </a>
+    </div>
+</section>
+{% endblock %}
